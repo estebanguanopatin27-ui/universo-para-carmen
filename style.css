@@ -1,0 +1,900 @@
+/* Reiniciar márgenes */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    overflow:hidden;
+    background:#000;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+/* Fondo del espacio */
+.espacio{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    background:
+    radial-gradient(circle at top,#09142c 0%,#000 70%);
+
+    transition:transform 1.5s ease,
+               opacity 1.5s ease;
+}
+
+/* Sol */
+.sol{
+    position:absolute;
+
+    width:140px;
+    height:140px;
+
+    border-radius:50%;
+
+    background:radial-gradient(circle,
+    #fff8b0,
+    #ffd54f,
+    #ffb300,
+    #ff6f00);
+
+    box-shadow:
+    0 0 30px #ffeb3b,
+    0 0 70px orange,
+    0 0 150px orange,
+    0 0 220px rgba(255,170,0,.6);
+
+    top:50%;
+    left:50%;
+
+    transform:translate(-50%,-50%);
+
+    animation: brillo 3s infinite alternate;
+}
+@keyframes brillo{
+
+    from{
+
+        transform:translate(-50%,-50%) scale(1);
+
+    }
+
+    to{
+
+        transform:translate(-50%,-50%) scale(1.05);
+
+    }
+
+}
+
+/* Capa de estrellas */
+.estrellas{
+    position:absolute;
+    width:100%;
+    height:100%;
+    background-image:
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 1px, transparent 1px),
+    radial-gradient(white 2px, transparent 2px);
+
+    background-size:
+    120px 120px,
+    180px 180px,
+    250px 250px;
+
+    background-position:
+    0 0,
+    60px 60px,
+    100px 150px;
+
+    animation: parpadeo 4s infinite alternate;
+}
+
+/* Animación */
+@keyframes parpadeo{
+
+    from{
+        opacity:0.6;
+    }
+
+    to{
+        opacity:1;
+    }
+
+}
+
+.orbita{
+    position:absolute;
+    top:50%;
+    left:50%;
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:50%;
+    transform:translate(-50%,-50%);
+    animation: girar linear infinite;
+    pointer-events:none;   /* AGREGAR ESTA LÍNEA */
+}
+
+.planeta{
+    position:absolute;
+    top:50%;
+    right:-15px;
+    transform:translateY(-50%);
+
+    cursor:pointer;
+
+    pointer-events:auto;   /* AGREGAR */
+
+    z-index:1000;          /* AGREGAR */
+}
+
+.mercurio{
+    width:180px;
+    height:180px;
+    animation-duration:8s;
+}
+
+.mercurio img{
+    width:14px;
+}
+
+.venus{
+    width:250px;
+    height:250px;
+    animation-duration:12s;
+}
+
+.venus img{
+    width:22px;
+}
+
+.tierra{
+    width:330px;
+    height:330px;
+    animation-duration:16s;
+}
+
+.tierra img{
+    width:24px;
+}
+
+.marte{
+    width:420px;
+    height:420px;
+    animation-duration:22s;
+}
+
+.marte img{
+    width:18px;
+}
+
+.jupiter{
+    width:540px;
+    height:540px;
+    animation-duration:30s;
+}
+
+.jupiter img{
+    width:55px;
+}
+
+.saturno{
+    width:680px;
+    height:680px;
+    animation-duration:38s;
+}
+
+.saturno img{
+    width:48px;
+}
+
+.urano{
+    width:820px;
+    height:820px;
+    animation-duration:46s;
+}
+
+.urano img{
+    width:34px;
+}
+
+.neptuno{
+    width:980px;
+    height:980px;
+    animation-duration:56s;
+}
+
+.neptuno img{
+    width:33px;
+}
+
+@keyframes girar{
+
+    from{
+        transform:translate(-50%,-50%) rotate(0deg);
+    }
+
+    to{
+        transform:translate(-50%,-50%) rotate(360deg);
+    }
+
+}
+
+/*==============================
+    PANTALLA DEL PLANETA
+===============================*/
+
+.oculto{
+    display: none;
+}
+
+#detalle{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    background:radial-gradient(circle,#06111f,#000);
+
+    color:white;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:60px;
+
+    overflow:hidden;
+
+    opacity:0;
+
+    visibility:hidden;
+
+    transition:opacity .8s;
+}
+
+/* Lado izquierdo */
+.izquierda{
+    width:40%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Planeta grande */
+#planetaGrande{
+
+    width:260px;
+
+    max-width:100%;
+
+    animation:girarPlaneta 35s linear infinite;
+
+    filter:drop-shadow(0 0 20px rgba(255,255,255,.3));
+
+}
+
+/* Lado derecho */
+.derecha{
+
+    width:50%;
+
+    max-width:650px;
+
+    height:80vh;
+
+    overflow-y:auto;
+
+    padding:20px;
+
+}
+
+/* Título */
+#titulo{
+
+    font-size:42px;
+
+    color:#FFD54F;
+
+    margin-bottom:20px;
+
+    transition:1s;
+
+    text-shadow:0 0 20px gold;
+
+}
+
+/* Poema */
+#poema{
+
+    font-size:24px;
+
+    line-height:1.9;
+
+    text-align:justify;
+
+    white-space:pre-line;
+
+    letter-spacing:.5px;
+
+}
+/* Botón volver */
+#volver{
+
+    position:fixed;
+
+    bottom:30px;
+
+    padding:15px 30px;
+
+    font-size:20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#2196F3;
+
+    color:white;
+
+    transition:.3s;
+}
+
+#volver:hover{
+
+    background:#1976D2;
+
+}
+
+/* Giro del planeta */
+
+@keyframes girarPlaneta{
+
+    from{
+
+        transform:rotate(0deg);
+
+    }
+
+    to{
+
+        transform:rotate(360deg);
+
+    }
+
+}
+
+/*=========================
+   ZOOM DEL SISTEMA SOLAR
+=========================*/
+
+.zoom{
+
+    transform:scale(3);
+
+    opacity:0;
+
+}
+
+.ocultar{
+
+    display:none;
+
+}
+
+/*=========================================
+FONDOS DE LOS PLANETAS
+=========================================*/
+
+#particulas{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:0;
+
+    pointer-events:none;
+
+}
+
+.izquierda,
+.derecha,
+#volver{
+
+    position:relative;
+
+    z-index:5;
+
+}
+
+/* Mercurio */
+
+.fondo-mercurio{
+
+    background:
+    radial-gradient(circle,#5d2f00,#000);
+
+}
+
+/* Venus */
+
+.fondo-venus{
+
+    background:
+    radial-gradient(circle,#5b0038,#000);
+
+}
+
+/* Marte */
+
+.fondo-marte{
+
+    background:
+    radial-gradient(circle,#5d0000,#000);
+
+}
+
+/* Júpiter */
+
+.fondo-jupiter{
+
+    background:
+    radial-gradient(circle,#5a3000,#000);
+
+}
+
+/* Saturno */
+
+.fondo-saturno{
+
+    background:
+    radial-gradient(circle,#4d4300,#000);
+
+}
+
+/* Urano */
+
+.fondo-urano{
+
+    background:
+    radial-gradient(circle,#003c5d,#000);
+
+}
+
+/* Neptuno */
+
+.fondo-neptuno{
+
+    background:
+    radial-gradient(circle,#001d5d,#000);
+
+}
+
+/* Tierra */
+
+.fondo-tierra{
+
+    background:
+    radial-gradient(circle,#00183f,#000);
+
+}
+.derecha::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+.derecha::-webkit-scrollbar-thumb{
+
+    background:#FFD54F;
+
+    border-radius:20px;
+
+}
+
+.derecha::-webkit-scrollbar-track{
+
+    background:transparent;
+
+}
+
+
+/*=========================================
+      PANTALLA ESPECIAL TIERRA
+=========================================*/
+
+#pantallaTierra{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100vh;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    overflow:hidden;
+
+    background:radial-gradient(circle,#021631,#000 80%);
+
+    opacity:0;
+
+    transition:opacity .8s;
+
+}
+
+#pantallaTierra .estrellas{
+
+    position:absolute;
+
+    width:100%;
+    height:100%;
+
+    background-image:
+    radial-gradient(white 1px,transparent 1px),
+    radial-gradient(white 2px,transparent 2px),
+    radial-gradient(white 1px,transparent 1px);
+
+    background-size:
+    130px 130px,
+    220px 220px,
+    300px 300px;
+
+    animation:parpadeo 4s infinite alternate;
+
+}
+
+#corazon{
+
+    position:absolute;
+
+    inset:0;
+
+    pointer-events:none;
+
+    z-index:1;
+
+}
+
+.sistema{
+
+    position:absolute;
+
+    left:50%;
+
+    top:50%;
+
+    transform:translate(-50%,-50%);
+
+    animation:flotarSistema 5s ease-in-out infinite;
+
+    z-index:5;
+
+}
+
+@keyframes flotarSistema{
+
+    0%{
+
+        transform:translate(-50%,-50%);
+
+    }
+
+    50%{
+
+        transform:translate(-50%,-54%);
+
+    }
+
+    100%{
+
+        transform:translate(-50%,-50%);
+
+    }
+
+}
+
+#tierra{
+
+    width:320px;
+
+    animation:girarPlaneta 60s linear infinite;
+
+    filter:
+    drop-shadow(0 0 20px #6ec6ff)
+    drop-shadow(0 0 60px #00bfff);
+
+}
+
+.orbita-luna{
+
+    position:absolute;
+
+    width:430px;
+    height:430px;
+
+    left:50%;
+    top:50%;
+
+    margin-left:-215px;
+    margin-top:-215px;
+
+    border-radius:50%;
+
+    animation:girarPlaneta 18s linear infinite;
+
+}
+
+#luna{
+
+    position:absolute;
+
+    width:65px;
+
+    right:-30px;
+
+    top:50%;
+
+    transform:translateY(-50%);
+
+}
+
+#frases{
+
+    position:absolute;
+
+    inset:0;
+
+    z-index:10;
+
+}
+
+.frase{
+
+    position:absolute;
+
+    transform:translate(-50%,-50%);
+
+    color:white;
+
+    font-size:22px;
+
+    font-weight:bold;
+
+    text-align:center;
+
+    max-width:260px;
+
+    padding:12px 18px;
+
+    border-radius:25px;
+
+    background:rgba(255,255,255,.08);
+
+    backdrop-filter:blur(10px);
+
+    border:1px solid rgba(255,255,255,.15);
+
+    box-shadow:0 0 25px rgba(255,105,180,.25);
+
+    text-shadow:0 0 10px hotpink;
+
+    opacity:0;
+
+}
+
+#volverTierra{
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    padding:15px 30px;
+
+    font-size:20px;
+
+    border:none;
+
+    border-radius:12px;
+
+    cursor:pointer;
+
+    background:#2196F3;
+
+    color:white;
+
+    transition:.3s;
+
+    z-index:20;
+
+}
+
+#volverTierra:hover{
+
+    background:#1565C0;
+
+}
+
+.cometa{
+
+    position:absolute;
+
+    width:3px;
+
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+    0 0 10px white,
+    0 0 20px white,
+    0 0 40px cyan;
+
+}
+
+.cometa::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+
+    height:2px;
+
+    background:linear-gradient(to right,white,transparent);
+
+    transform:rotate(25deg);
+
+    transform-origin:left center;
+
+}
+
+.corazonFlotante{
+
+    position:absolute;
+
+    color:#ff5ea8;
+
+    font-size:22px;
+
+    pointer-events:none;
+
+    animation:subirCorazon linear forwards;
+
+}
+
+@keyframes subirCorazon{
+
+    from{
+
+        transform:translateY(0) scale(.5);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-220px) scale(1.4);
+
+        opacity:0;
+
+    }
+
+}
+
+/*==========================
+        COMETAS
+==========================*/
+
+.cometa{
+
+    position:absolute;
+
+    width:3px;
+    height:3px;
+
+    background:white;
+
+    border-radius:50%;
+
+    box-shadow:
+        0 0 8px white,
+        0 0 20px cyan,
+        0 0 40px cyan;
+
+    pointer-events:none;
+
+}
+
+.cometa::after{
+
+    content:"";
+
+    position:absolute;
+
+    width:180px;
+    height:2px;
+
+    background:linear-gradient(to right,
+        rgba(255,255,255,.9),
+        transparent);
+
+    transform:rotate(25deg);
+
+    transform-origin:left center;
+
+}
+
+
+/*==========================
+     CORAZONES FLOTANDO
+==========================*/
+
+.corazonFlotante{
+
+    position:absolute;
+
+    color:#ff5fa8;
+
+    font-size:22px;
+
+    pointer-events:none;
+
+    animation:subirCorazon linear forwards;
+
+}
+
+@keyframes subirCorazon{
+
+    from{
+
+        transform:translateY(0) scale(.5);
+
+        opacity:0;
+
+    }
+
+    20%{
+
+        opacity:1;
+
+    }
+
+    to{
+
+        transform:translateY(-250px) scale(1.4);
+
+        opacity:0;
+
+    }
+
+}
